@@ -1,0 +1,84 @@
+{%extends 'base.html'%}
+
+{%block content%}
+
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" />
+<link rel="stylesheet" href="/static/css/home.css">
+
+    <!-- Hero Section -->
+    <section class="hero">
+    <div class="hero-overlay">
+        <div class="hero-content">
+            <h1>🚗 Buy & Sell Your Vehicle Easily</h1>
+            <p>Discover the best deals on <span>cars</span>, <span>bikes</span>, <span>scooters</span>, and more.</p>
+            <div class="hero-buttons">
+                <a href="{% url 'sell' %}" class="btn primary-btn">Sell Your Vehicle</a>
+                <!-- <a href="{% url 'home' %}#latest" class="btn secondary-btn">Browse Vehicles</a> -->
+            </div>
+        </div>
+
+        <!-- Animated SVGs -->
+        <div class="animated-svgs">
+        <!-- Car SVG -->
+        <svg class="car" xmlns="http://www.w3.org/2000/svg" width="80" height="40" fill="white" viewBox="0 0 24 24">
+            <path d="M5 11l1.5-4.5A2 2 0 018.4 5h7.2a2 2 0 011.9 1.5L19 11h1a1 1 0 011 1v6a1 1 0 01-1 1h-1a2 2 0 11-4 0H9a2 2 0 11-4 0H4a1 1 0 01-1-1v-6a1 1 0 011-1h1zm2.5 0h9L15 7H9l-1.5 4z"/>
+        </svg>
+
+        <!-- Bike SVG -->
+        <svg class="bike" xmlns="http://www.w3.org/2000/svg" width="70" height="40" fill="white" viewBox="0 0 24 24">
+            <path d="M5.5 17A3.5 3.5 0 119 13.5 3.5 3.5 0 015.5 17zm13 0A3.5 3.5 0 1122 13.5 3.5 3.5 0 0118.5 17zM14 6h-2v2h2zm-2 4v1.5l-3 4.5h2l2-3 2 3h2l-3-4.5V10z"/>
+        </svg>
+
+        <!-- Circle Shape -->
+        <svg class="circle" xmlns="http://www.w3.org/2000/svg" width="60" height="60" fill="rgba(255,255,255,0.3)" viewBox="0 0 24 24">
+            <circle cx="12" cy="12" r="10"/>
+        </svg>
+        </div>
+    </div>
+    </section>
+
+
+
+    <!-- Vehicle filter -->
+    <div class="vehicle-filter">
+        <div class="filter-title">
+            <span class="material-symbols-outlined">filter_list</span>
+            <span>Filter by Type</span>
+        </div>
+        <div class="filter-links">
+            <a href="{% url 'vehicle_filter' %}">All</a>
+            <a href="{% url 'vehicle_filter' %}?vehicle_type=car">Cars</a>
+            <a href="{% url 'vehicle_filter' %}?vehicle_type=bike">Bikes</a>
+            <a href="{% url 'vehicle_filter' %}?vehicle_type=scooter">Scooters</a>
+            <a href="{% url 'vehicle_filter' %}?vehicle_type=other">Others</a>
+        </div>
+    </div>
+
+
+    <!-- Vehicle Grid -->
+    <section class="vehicle-section container">
+        <h3>Latest Vehicles</h3>
+        <div class="grid">
+            {% for vehicle in vehicles %}
+                <div class="card">
+                    {% if vehicle.images.first %}
+                        <img src="{{ vehicle.images.first.image.url }}" alt="{{ vehicle.title }}">
+                    {% else %}
+                        <img src="/static/images/no-image.png" alt="No image">
+                    {% endif %}
+                    <div class="card-content">
+                        <h4>{{ vehicle.title }}</h4>
+                        <p class="price">₹{{ vehicle.price }}</p>
+                        <p class="details">{{ vehicle.km_driven }} km • {{ vehicle.owner.username }}</p>
+                        <!-- <p class="desc">{{ vehicle.description|truncatewords:15 }}</p> -->
+                        <a href="{% url 'vehicle_details' vehicle.pk%}" class="btn btn-view">View Details</a>
+                    </div>
+                </div>
+            {% empty %}
+                <p>No vehicles listed yet.</p>
+            {% endfor %}
+        </div>
+    </section>
+
+{%endblock%}

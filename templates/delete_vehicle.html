@@ -1,0 +1,11 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="form-card">
+    <h2>Are you sure you want to delete "{{ vehicle.title }}"?</h2>
+    <form method="post">
+        {% csrf_token %}
+        <button type="submit" class="btn btn-danger">Yes, Delete</button>
+        <a href="{% url 'vehicle_details' vehicle.id %}" class="btn btn-secondary">Cancel</a>
+    </form>
+</div>
+{% endblock %}

@@ -1,0 +1,30 @@
+{% extends 'base.html'%}
+{%block content%}
+
+<link rel="stylesheet" href="/static/css/filter.css">
+
+<div class="vehicle-filter-list">
+    <h1>{{ vehicle_type|title }} List</h1>
+
+    {% if vehicles %}
+        <div class="vehicle-list">
+            {% for vehicle in vehicles %}
+                <div class="vehicle">
+                    {% if vehicle.images.first %}
+                        <img src="{{ vehicle.images.first.image.url }}" alt="{{ vehicle.name }}">
+                    {% else %}
+                        <img src="/static/images/no-image.png" alt="No Image">
+                    {% endif %}
+                    <h3>{{ vehicle.name }}</h3>
+                    <p>Brand: {{ vehicle.brand }}</p>
+                    <p>Price: ₹{{ vehicle.price }}</p>
+                    <p>Year: {{ vehicle.year }}</p>
+                </div>
+            {% endfor %}
+        </div>
+    {% else %}
+        <p>No vehicles found in this category.</p>
+    {% endif %}
+</div>
+
+{%endblock%}

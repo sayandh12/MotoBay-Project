@@ -1,0 +1,63 @@
+{% extends "base.html" %}
+{% block content %}
+
+<link rel="stylesheet" href="/static/css/saved.css">
+<h2 class="saved-title">My Saved Vehicles</h2>
+
+<div class="saved-grid">
+    {% for fav in saved_vehicles %}
+        <div class="saved-card">
+            <!-- Vehicle Image -->
+            {% if fav.vehicle.images.all %}
+                <img src="{{ fav.vehicle.images.first.image.url }}" 
+                     alt="{{ fav.vehicle.title }}" 
+                     class="saved-img">
+            {% else %}
+                <img src="/static/images/no-image.png" 
+                     alt="No Image" 
+                     class="saved-img">
+            {% endif %}
+
+            <!-- Vehicle Title -->
+            <h3 class="saved-name">{{ fav.vehicle.title }}</h3>
+
+            <!-- Price -->
+            <p class="saved-price">₹{{ fav.vehicle.price }}</p>
+
+            <!-- Optional short description -->
+            <p class="saved-desc">
+                {{ fav.vehicle.description|truncatechars:80 }}
+            </p>
+
+            <!-- Link to details -->
+            <a href="{% url 'vehicle_details' fav.vehicle.id %}" class="saved-btn">
+               View Details
+            </a>
+
+            <!-- Remove Button -->
+            <a href="{% url 'unsave' fav.vehicle.id %}" 
+                class="btn-remove" 
+                onclick="return confirm('Are you sure you want to remove this vehicle?');">
+                Remove
+            </a>
+        </div>
+        
+    {% empty %}
+        <p>You have no saved vehicles yet.</p>
+    {% endfor %}
+</div>
+{% endblock %}
+
+
+<!-- <h2>My Saved Vehicles</h2>
+<ul>
+    {% for fav in saved_vehicles %}
+        <li>
+            <a href="{% url 'vehicle_details' fav.vehicle.id %}">
+                {{ fav.vehicle.title }} - ₹{{ fav.vehicle.price }}
+            </a>
+        </li>
+    {% empty %}
+        <p>No saved vehicles yet.</p>
+    {% endfor %}
+</ul> -->

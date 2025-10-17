@@ -1,0 +1,335 @@
+/* Reset */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+body {
+    background: #f9f9f9;
+    color: #333;
+}
+
+/* Navbar */
+.navbar {
+    background: #fff;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+}
+
+.navbar .container {
+    max-width: 1200px;
+    margin: auto;
+    padding: 15px 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.navbar .logo {
+    font-size: 1.8rem;
+    font-weight: bold;
+    color: #2563eb;
+}
+
+.navbar .menu a {
+    margin-left: 20px;
+    text-decoration: none;
+    color: #333;
+    transition: color 0.3s;
+}
+
+.navbar .menu a:hover {
+    color: #2563eb;
+}
+
+.logout {
+    color: red;
+}
+
+/* Hero Section */
+    .hero {
+        position: relative;
+        height: 100vh;
+        background: url("/static/images/hero-bg.jpeg") no-repeat center/cover;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        text-align: center;
+        color: white;
+        overflow: hidden;
+    }
+   
+
+    .hero-overlay {
+        background: linear-gradient(135deg, rgba(105, 98, 241, 0.432), rgba(236, 72, 154, 0.438));
+        width: 100%;
+        height: 100%;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        padding: 2rem;
+        position: relative;
+    }
+    .hero-content{
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+    }
+    .hero-content h1 {
+    font-size: 3.5rem;
+    font-weight: 800;
+    margin-bottom: 1rem;
+    }
+
+    .hero-content p {
+    font-size: 1.3rem;
+    margin-bottom: 2rem;
+    max-width: 600px;
+    }
+
+    .hero-content span {
+    font-weight: 700;
+    color: #ffdf5d;
+    }
+
+    .hero-buttons {
+    display: flex;
+    gap: 1rem;
+    justify-content: center;
+    flex-wrap: wrap;
+    }
+
+    .btn {
+    padding: 0.9rem 2rem;
+    border-radius: 50px;
+    font-weight: 600;
+    text-decoration: none;
+    transition: all 0.3s ease;
+    }
+
+    .primary-btn {
+    background: #22c55e;
+    color: white;
+    }
+
+    .primary-btn:hover {
+    background: #16a34a;
+    transform: translateY(-2px);
+    }
+
+    .secondary-btn {
+    background: transparent;
+    border: 2px solid white;
+    color: white;
+    }
+
+    .secondary-btn:hover {
+    background: white;
+    color: #4f46e5;
+    transform: translateY(-2px);
+    }
+
+    /* Animated SVGs */
+    .animated-svgs {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    pointer-events: none;
+    }
+
+    .animated-svgs svg {
+    position: absolute;
+    opacity: 0.8;
+    }
+
+    .car {
+    top: 20%;
+    left: 10%;
+    animation: floatCar 6s ease-in-out infinite;
+    }
+
+    .bike {
+    bottom: 20%;
+    right: 15%;
+    animation: floatBike 7s ease-in-out infinite;
+    }
+
+    .circle {
+    top: 50%;
+    left: 50%;
+    animation: floatCircle 10s linear infinite;
+    }
+
+    /* Animations */
+    @keyframes floatCar {
+    0%, 100% { transform: translateY(0px); }
+    50% { transform: translateY(-20px); }
+    }
+
+    @keyframes floatBike {
+    0%, 100% { transform: translateX(0px); }
+    50% { transform: translateX(20px); }
+    }
+
+    @keyframes floatCircle {
+    from { transform: rotate(0deg) translateX(50px) rotate(0deg); }
+    to { transform: rotate(360deg) translateX(50px) rotate(-360deg); }
+    }
+
+
+/*Vehicle filter*/
+
+.vehicle-filter {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+    margin: 20px 0;
+    padding: 10px;
+}
+
+.filter-title {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-weight: bold;
+    font-size: 16px;
+    color: #333;
+}
+
+.filter-links {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 10px;
+}
+
+.filter-links a {
+    padding: 8px 16px;
+    border: 2px solid #007bff;
+    border-radius: 25px;
+    background: #fff;
+    color: #007bff;
+    font-size: 14px;
+    font-weight: 500;
+    text-decoration: none;
+    transition: all 0.3s ease-in-out;
+}
+
+.filter-links a:hover {
+    background: #007bff;
+    color: #fff;
+    box-shadow: 0 3px 8px rgba(0, 123, 255, 0.3);
+}
+
+/* ✅ Make it scrollable on small screens */
+@media (max-width: 600px) {
+    .filter-links {
+        overflow-x: auto;
+        white-space: nowrap;
+        width: 100%;
+        padding-bottom: 8px;
+    }
+
+    .filter-links a {
+        display: inline-block;
+        margin: 0 5px;
+    }
+}
+
+
+/* Vehicle Section */
+.container {
+    max-width: 1200px;
+    margin: auto;
+    padding: 40px 20px;
+}
+
+.vehicle-section h3 {
+    font-size: 1.8rem;
+    margin-bottom: 20px;
+    color: #333;
+}
+
+.grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 25px;
+}
+
+.card {
+    background: #fff;
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+    transition: transform 0.3s, box-shadow 0.3s;
+}
+
+.card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+}
+
+.card img {
+    width: 100%;
+    height: 180px;
+    border-top-left-radius: 10px;
+    border-top-right-radius: 10px;
+    display: block;
+    object-fit: cover;
+    max-height: 200px; /* only applies when an image exists */
+}
+
+.card-content {
+    padding: 15px;
+}
+
+
+.card-content h4 {
+    font-size: 1.2rem;
+    font-weight: bold;
+    margin-bottom: 8px;
+}
+
+.price {
+    font-size: 1.3rem;
+    font-weight: bold;
+    color: #2563eb;
+}
+
+.details {
+    font-size: 0.9rem;
+    color: #666;
+    margin-bottom: 10px;
+}
+
+.desc {
+    font-size: 0.9rem;
+    color: #444;
+    margin-bottom: 12px;
+}
+
+.btn-view {
+    display: block;
+    text-align: center;
+    background: #2563eb;
+    color: #fff;
+    padding: 10px;
+    border-radius: 8px;
+    text-decoration: none;
+    transition: background 0.3s;
+}
+
+.btn-view:hover {
+    background: #1e4db7;
+}
+
+

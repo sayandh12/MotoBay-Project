@@ -1,0 +1,92 @@
+/* Title */
+.saved-title {
+    font-size: 28px;
+    margin-bottom: 20px;
+    color: #222;
+    margin-left: 60px;
+}
+
+/* Grid Layout */
+.saved-grid {
+    display: flex;
+    /* grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); */
+    gap: 30px;
+    margin-left: 60px;
+    margin-right: 60px;
+}
+
+/* Card */
+.saved-card {
+    border: 1px solid #ddd;
+    border-radius: 10px;
+    padding: 15px;
+    text-align: center;
+    background: #fff;
+    transition: 0.3s ease;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+    width: 300px;
+}
+
+.saved-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+}
+
+/* Image */
+.saved-img {
+    width: 100%;
+    height: 200px;
+    object-fit: cover;
+    border-radius: 8px;
+}
+
+/* Vehicle Name */
+.saved-name {
+    margin: 12px 0 6px;
+    font-size: 20px;
+    color: #333;
+}
+
+/* Price */
+.saved-price {
+    font-weight: bold;
+    font-size: 18px;
+    color: #28a745;
+    margin-bottom: 8px;
+}
+
+/* Description */
+.saved-desc {
+    font-size: 14px;
+    color: #666;
+    margin-bottom: 12px;
+}
+
+/* Button */
+.saved-btn {
+    display: inline-block;
+    padding: 8px 15px;
+    background: #007bff;
+    color: #fff;
+    border-radius: 5px;
+    text-decoration: none;
+    transition: background 0.3s ease;
+}
+
+.saved-btn:hover {
+    background: #0056b3;
+}
+.btn-remove {
+    display: inline-block;
+    padding: 8px 15px;
+    background: #e74c3c;
+    color: #fff;
+    text-decoration: none;
+    border-radius: 6px;
+    font-weight: bold;
+    transition: background 0.3s;
+}
+
+.btn-remove:hover {
+    background: #c0392b;
+}
